@@ -10,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('organization_user', function (Blueprint $table): void {
-            $table->foreignId('organization_id')->constrained('organizations')->cascadeOnDelete();
+            $table->organizationId();
             $table->foreignId('user_id')->constrained(Configuration::userTable())->cascadeOnDelete();
             $table->timestamps();
             $table->primary(['organization_id', 'user_id']);

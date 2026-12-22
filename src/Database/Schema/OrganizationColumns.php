@@ -3,15 +3,21 @@
 namespace Skrynya\Laravel\Organizations\Database\Schema;
 
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Schema\ForeignKeyDefinition;
 use Skrynya\Laravel\Organizations\Configuration;
 
 final class OrganizationColumns
 {
     public static function register(): void
     {
+        Blueprint::macro('organizationId', function (?string $indexName = null): ForeignKeyDefinition {
+            /** @var Blueprint $this */
+            return $this->foreignId('organization_id')->constrained('organizations', indexName: $indexName)->cascadeOnDelete();
+        });
+
         Blueprint::macro('ownership', function (): void {
             /** @var Blueprint $this */
-            $this->foreignId('organization_id')->constrained('organizations')->cascadeOnDelete();
+            $this->organizationId();
             $this->unique(['id', 'organization_id']);
         });
 

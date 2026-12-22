@@ -107,7 +107,17 @@ $table->foreignId('parent_id');
 $table->organizationForeign('parent_id', 'parents');
 ```
 
-The first macro creates the organization FK and a composite unique key. The second enforces that both rows have the same organization. The macro defaults to cascading deletes. PostgreSQL supports column-specific actions such as `'set null (parent_id)'` for optional relationships without clearing the organization. For polymorphic references, enforce the organization in the host application.
+The `ownership()` macro creates the organization FK and a composite unique key on `(id, organization_id)`. The `organizationForeign()` macro enforces that both rows have the same organization. The macro defaults to cascading deletes. PostgreSQL supports column-specific actions such as `'set null (parent_id)'` for optional relationships without clearing the organization. For polymorphic references, enforce the organization in the host application.
+
+For tables without an `id` column, such as pivots or revision tables, use the FK-only macro:
+
+```php
+$table->unsignedBigInteger('item_id')->primary();
+$table->organizationId();
+$table->organizationForeign('item_id', 'items');
+```
+
+The `organizationId()` macro adds the non-null bigint `organization_id` and cascading FK to `organizations.id`, without adding a unique or composite index. It also accepts an optional custom foreign key name: `$table->organizationId('custom_organization_fk')`. Use `ownership()` when the table has an `id` and needs the composite unique key for organization-scoped references.
 
 ## Tests
 

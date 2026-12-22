@@ -2,7 +2,7 @@
 
 namespace Tests\Fixtures;
 
-use Skrynya\Laravel\Organizations\Contracts\IdGenerator;
+use Skrynya\Laravel\IdGenerator\Contracts\IdGenerator;
 
 final class SequentialIdGenerator implements IdGenerator
 {

@@ -4,8 +4,8 @@ namespace Skrynya\Laravel\Organizations\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
+use Skrynya\Laravel\IdGenerator\Contracts\IdGenerator;
 use Skrynya\Laravel\Organizations\Configuration;
-use Skrynya\Laravel\Organizations\Contracts\IdGenerator;
 
 trait HasOrganizationIdentifier
 {

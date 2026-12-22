@@ -1,9 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Schema;
-use Skrynya\Laravel\Organizations\Identifiers\ShortflakeIdGenerator;
+use Skrynya\Laravel\IdGenerator\Contracts\IdGenerator;
 use Skrynya\Laravel\Organizations\Models\Organization;
 use Skrynya\Laravel\Organizations\Models\OrganizationPermission;
+use Skrynya\Laravel\Shortflake\Identifiers\ShortflakeIdGenerator;
 use Skrynya\Laravel\Shortflake\Shortflake;
 use Tests\Fixtures\SequentialIdGenerator;
 
@@ -73,4 +74,23 @@ it('supports JSON extra metadata on organizations, roles and permissions without
     }
 
     expect($permission->fresh()->name)->toBe('inventory.read');
+});
+
+it('uses only the shared contract for custom identifier generators', function (): void {
+    $this->artisan('migrate:rollback', ['--force' => true])->assertExitCode(0);
+    $generator = new class implements IdGenerator
+    {
+        public function next(): int
+        {
+            return 10001;
+        }
+    };
+    app()->instance($generator::class, $generator);
+    config(['organizations.id_generator' => $generator::class]);
+    $this->artisan('migrate', ['--force' => true])->assertExitCode(0);
+
+    expect($generator)->toBeInstanceOf(IdGenerator::class)
+        ->and(Organization::create(['name' => 'Custom generator'])->id)->toBe(10001)
+        ->and(class_exists('Skrynya\Laravel\Organizations\Identifiers\ShortflakeIdGenerator'))->toBeFalse()
+        ->and(interface_exists('Skrynya\Laravel\Organizations\Contracts\IdGenerator'))->toBeFalse();
 });

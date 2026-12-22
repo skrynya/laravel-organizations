@@ -22,11 +22,13 @@ The package automatically registers its seven tables through four migrations. It
 
 ## Configuration
 
-Publish `config/organizations.php` to set the user model and table, authentication guard, route parameter, migration loading, and an optional identifier generator. Set these before first migrating. By default, organization, role and permission identifiers are native bigint primary keys. For application-generated IDs, configure an implementation of `Skrynya\Laravel\Organizations\Contracts\IdGenerator`; the package then creates non-incrementing bigint keys. The generator must guarantee uniqueness across workers. The package includes an adapter for `skrynya/laravel-shortflake`:
+Publish `config/organizations.php` to set the user model and table, authentication guard, route parameter, migration loading, and an optional identifier generator. Set these before first migrating. By default, organization, role and permission identifiers are native bigint primary keys. For application-generated IDs, configure an implementation of `Skrynya\Laravel\IdGenerator\Contracts\IdGenerator`; the package then creates non-incrementing bigint keys. The generator must guarantee uniqueness across workers. Install the optional Shortflake implementation (`composer require skrynya/laravel-shortflake:^2026.12.2`), then configure:
 
 ```php
-'id_generator' => \Skrynya\Laravel\Organizations\Identifiers\ShortflakeIdGenerator::class,
+'id_generator' => \Skrynya\Laravel\Shortflake\Identifiers\ShortflakeIdGenerator::class,
 ```
+
+When upgrading from the old Organizations adapter, explicitly install Shortflake and replace its old class name in the published configuration with the Shortflake package class shown above. Rebuild the Laravel configuration cache. The old adapter and interface are no longer shipped; custom generators must implement the shared IdGenerator contract shown above.
 
 Configure the epoch, datacenter and worker identity (or an exclusive worker resolver) in the host's `config/shortflake.php`. The adapter uses the application's shared Shortflake generator, without adding any allocator table. Other identifier generators and the default bigint identity mode remain supported.
 

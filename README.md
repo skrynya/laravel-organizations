@@ -5,7 +5,7 @@
 Organization membership, organization-specific roles and direct permissions, and reusable tenant-aware foreign keys for Laravel 13 and PHP 8.3+.
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/skrynya/laravel-organizations.svg?style=flat-square)](https://packagist.org/packages/skrynya/laravel-organizations)
-[![GitHub Tests Action Status](https://github.com/skrynya/laravel-organizations/actions/workflows/run-tests.yml/badge.svg)](https://github.com/skrynya/laravel-organizations/actions?query=workflow%3ATests+branch%3Amain)
+[![GitHub Tests Action Status](https://github.com/skrynya/laravel-organizations/actions/workflows/tests.yml/badge.svg)](https://github.com/skrynya/laravel-organizations/actions?query=workflow%3ATests+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/skrynya/laravel-organizations.svg?style=flat-square)](https://packagist.org/packages/skrynya/laravel-organizations)
 
 ## Installation
